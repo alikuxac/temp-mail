@@ -10,6 +10,10 @@ export const telegramCommands: BotCommand[] = [
 		description: `Generate random email address`,
 	},
 	{
+		command: "inbox",
+		description: "Open your inbox in the Mini App",
+	},
+	{
 		command: "cleanup",
 		description: `Cleanup expired emails`,
 	},

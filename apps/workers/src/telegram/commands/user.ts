@@ -203,6 +203,21 @@ userCommands.command("id", "Show chat ID", async (ctx) => {
 	});
 });
 
+userCommands.command("inbox", "Open your inbox in the Mini App", async (ctx) => {
+	if (ctx.chat.type !== "private") {
+		return await ctx.reply("Open a private chat with this bot and use /inbox there.");
+	}
+
+	const miniAppUrl = URL.parse(env.MINI_APP_URL?.trim() ?? "");
+	if (miniAppUrl?.protocol !== "https:") {
+		return await ctx.reply("The Mini App is currently unavailable.");
+	}
+
+	return await ctx.reply("Open your inbox in the Mini App:", {
+		reply_markup: new InlineKeyboard().webApp("Open in Mini App", miniAppUrl.href),
+	});
+});
+
 userCommands.command("new", "Generate random email address", async (ctx) => {
 	if (!ctx.from) return await ctx.reply("❌ *User not found*.", { parse_mode: "Markdown" });
 
